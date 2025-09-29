@@ -17,5 +17,17 @@ login: sa
 password: password
 check: Trust server certificate
 
+
+
 # EF docs:
 https://learn.microsoft.com/en-us/ef/core/get-started/overview/install
+
+# docker
+sudo service docker start
+docker start sqlserver
+
+# running migration
+dotnet tool install --global dotnet-ef
+dotnet add package Microsoft.EntityFrameworkCore.Design
+dotnet ef migrations add InitialCreate
+dotnet ef database update
