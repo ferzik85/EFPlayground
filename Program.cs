@@ -9,16 +9,17 @@ namespace EFPlayground
     {
         static async Task Main(string[] args)
         {
-            using var db = new BooksStorageContext();
+            await using var db = new BooksStorageContext();
 
-            var author = new Author { AuthorName = "Lev Tolstoy" };
-            var store = new Store { StoreName = "Cool readings", City = "Krakow" };
-            db.Add(new Author { AuthorName = "Lev Tolstoy"});
-            db.Add(new Store { StoreName = "Cool readings", City = "Krakow" });
-            db.Add(new Book { BookTitle = "War and peace", Authors = { author }, Stores = { store } });
+            var author = new Author {AuthorId = 1, Name = "Lev Tolstoy" };
+            var store = new Store {StoreId = 1, Alias = "Cool Readings", City = "Krakow" };
+            var book = new Book { BookId = 1, Title = "War and peace", Content = "It was in July, 1805 ...", Authors = { author }, Stores = { store } };
+            db.Add(author);
+            db.Add(store);
+            db.Add(book);
             await db.SaveChangesAsync();
 
-            var blog = await db.Books.FirstOrDefaultAsync();
+            var book1 = await db.Books.FirstOrDefaultAsync();
         }
     }
 }
